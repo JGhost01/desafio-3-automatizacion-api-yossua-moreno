@@ -1,0 +1,141 @@
+openapi: 3.0.3
+info:
+  title: Library API
+  version: 1.0.0
+  description: API de librería usada en el Desafío 3.
+servers:
+  - url: https://rahulshettyacademy.com/Library
+
+paths:
+  /Addbook.php:
+    post:
+      summary: Agregar un libro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, isbn, aisle, author]
+              properties:
+                name:
+                  type: string
+                isbn:
+                  type: string
+                aisle:
+                  type: string
+                  pattern: '^[0-9]+$'
+                author:
+                  type: string
+            example:
+              name: Clean Code
+              isbn: cc12345
+              aisle: '42'
+              author: Robert Martin
+      responses:
+        '200':
+          description: Libro agregado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [Msg, ID]
+                properties:
+                  Msg:
+                    type: string
+                  ID:
+                    type: string
+                    description: Concatenación de isbn y aisle
+              example:
+                Msg: successfully added
+                ID: cc1234542
+        '500':
+          description: Error cuando aisle no es numérico
+
+  /GetBook.php:
+    get:
+      summary: Obtener libros por ID o autor
+      parameters:
+        - name: ID
+          in: query
+          schema:
+            type: string
+          example: cc1234542
+        - name: AuthorName
+          in: query
+          schema:
+            type: string
+          example: Robert Martin
+      responses:
+        '200':
+          description: Lista de libros encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    book_name:
+                      type: string
+                    isbn:
+                      type: string
+                    aisle:
+                      type: string
+                    author:
+                      type: string
+              example:
+                - book_name: Clean Code
+                  isbn: cc12345
+                  aisle: '42'
+                  author: Robert Martin
+        '404':
+          description: El libro no existe
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+              example:
+                msg: The book by requested bookid / author name does not exists!
+
+  /DeleteBook.php:
+    post:
+      summary: Eliminar un libro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ID]
+              properties:
+                ID:
+                  type: string
+            example:
+              ID: cc1234542
+      responses:
+        '200':
+          description: Libro eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+              example:
+                msg: book is successfully deleted
+        '404':
+          description: El libro no existe
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+              example:
+                msg: Delete Book operation failed, looks like the book doesnt exists

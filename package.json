@@ -1,0 +1,19 @@
+{
+  "name": "desafio3-library-api-tests",
+  "version": "1.0.0",
+  "description": "Pruebas funcionales y de integración para Library REST API con Playwright y TypeScript",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:add": "playwright test tests/addBook.spec.ts",
+    "test:get": "playwright test tests/getBook.spec.ts",
+    "test:delete": "playwright test tests/deleteBook.spec.ts",
+    "test:integration": "playwright test tests/integration.spec.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.2"
+  }
+}
